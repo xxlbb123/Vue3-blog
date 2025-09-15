@@ -5,7 +5,6 @@
         <router-view></router-view>
       </template>
     </Suspense>
-    <!-- <router-view></router-view> -->
   </div>
 </template>
 

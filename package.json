@@ -17,6 +17,7 @@
     "@vavt/v3-extension": "^1.1.1",
     "@wangeditor/editor": "^5.1.23",
     "@wangeditor/editor-for-vue": "^5.1.12",
+    "algoliasearch": "^5.19.0",
     "animate.css": "^4.1.1",
     "axios": "^1.6.2",
     "element-plus": "^2.4.3",

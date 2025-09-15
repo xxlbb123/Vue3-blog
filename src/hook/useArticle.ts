@@ -21,10 +21,6 @@ export default () => {
   const getArticleList = async (pageNumber: number = 1, categoryName?: string, tagName?: string) => {
     if (categoryName) category_name = categoryName
     if (tagName) tag_name = tagName
-    console.log(category_name, 'category')
-    console.log(tag_name, 'tagName')
-    console.log(pageNumber, 'pageNumber')
-
     const res = await getArticle(pageNumber, category_name, tag_name)
     if (res.code == 200) {
       articleList.value = res

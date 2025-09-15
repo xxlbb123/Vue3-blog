@@ -1,8 +1,8 @@
 <template>
-  <div class="grid grid-cols-3 gap-4">
+  <div class="gap-4">
     <div class="article-box" v-for="article in articleList?.data" :key="article.id" @click="handleClick(article.id)">
       <div class="article-image">
-        <el-image fit="fill" lazy src="/src/assets/images/article1.jpg" class="image">
+        <el-image fit="cover" lazy src="/src/assets/images/article1.jpg" class="image">
           <template #placeholder>
             <div class="errorImage">
               <i class="fas fa-image text-6xl"></i>
@@ -29,31 +29,32 @@
               <span class="title">
                 <i class="fas fa-tags">标签:</i>
               </span>
-              <span class="tag-item"> axios的封装 </span>
-              <span class="tag-item"> axios的封装 </span>
+              <span v-if="article.tagsList?.length">
+                <span class="tag-item" v-for="tagitem in article.tagsList" :key="tagitem.id"
+                  >{{ tagitem.tags_name ? tagitem.tags_name : '无标签' }}
+                </span>
+              </span>
+              <span v-else class="tag-item">无标签</span>
             </div>
           </div>
         </div>
-        <div class="time">
-          {{ processTime(article.createdAt) }}
-        </div>
+        <div class="time">发表于:{{ processTime(article.createdAt) }}</div>
         <div class="isDelete" v-if="userInfo?.role === 1" @click.stop="handleRemove(article)">删除</div>
       </div>
     </div>
-    <div class="pagination">
-      <el-pagination
-        background
-        @current-change="getArticleList"
-        layout="prev, pager, next"
-        :page-count="articleList?.meta?.total_page"
-        :page-size="articleList?.meta?.page_size" />
-    </div>
+  </div>
+  <div class="pagination">
+    <el-pagination
+      background
+      @current-change="getArticleList"
+      layout="prev, pager, next"
+      :page-count="articleList?.meta?.total_page"
+      :page-size="articleList?.meta?.page_size" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ElMessage, ElMessageBox } from 'element-plus'
-import type { Action } from 'element-plus'
 import { ArticleList } from '@/apis/ArticleApi'
 import useArticle from '@/hook/useArticle'
 import { userStore } from '@/store/user'
@@ -109,7 +110,7 @@ const handleRemove = (article: ArticleList) => {
 
 <style scoped lang="scss">
 .article-box {
-  @apply h-[370px] cursor-pointer rounded mb-4 overflow-hidden w-full;
+  @apply flex  cursor-pointer rounded mb-4 overflow-hidden  w-full  h-56;
   background-color: rgba($color: #fff, $alpha: 0.9);
   transition: transform 0.3s ease;
   &:hover {
@@ -117,12 +118,12 @@ const handleRemove = (article: ArticleList) => {
   }
 
   .article-image {
-    @apply w-full  overflow-hidden;
-    height: 10rem;
+    @apply overflow-hidden h-full;
+    flex: 1;
     .image {
+      @apply w-full h-full;
       transition: transform 0.3s ease; /* 设置动画过渡 */
       transform-origin: center;
-      @apply h-full w-full;
       &:hover {
         transform: scale(1.1);
       }
@@ -130,23 +131,19 @@ const handleRemove = (article: ArticleList) => {
   }
 
   .article-info {
-    @apply box-border px-3 py-2 relative;
-    height: calc(370px - 10rem);
+    @apply box-border px-6 py-4 relative;
+    flex: 1.5;
     .isDelete {
       @apply bg-red-600 text-slate-100 text-sm absolute bottom-4 right-3 rounded-md px-2;
     }
     .article-title {
       width: calc(100% - 6rem);
-      @apply text-left py-2 font-semibold;
+      @apply py-2 font-semibold text-2xl  text-gray-800 text-center;
     }
     .article-meta {
       @apply text-base pt-2;
       .tooltip-text-overflow {
-        font-size: 14px;
-        color: #666666;
-        height: 3rem;
-        width: 100%;
-        margin-bottom: 10px;
+        @apply text-base h-10 w-full mb-3;
         display: -webkit-box;
         -webkit-box-orient: vertical;
         overflow: hidden;
@@ -176,15 +173,15 @@ const handleRemove = (article: ArticleList) => {
       }
     }
     .time {
-      width: 6rem;
-      @apply absolute top-0 right-0 text-slate-100 text-center h-8 text-sm py-1 bg-orange-400 rounded-md mt-2 mx-2;
+      @apply absolute bottom-4 right-6  text-white text-center   text-sm py-2 px-3 font-semibold bg-orange-400 rounded-md mt-2 mx-2;
       // background-color: rgba(#494848, $alpha: 0.8);
     }
   }
 }
 .pagination {
-  @apply flex w-full justify-center mt-4;
+  @apply w-full  mb-4;
   .el-pagination {
+    @apply mb-4;
     justify-content: center; //居中
   }
   :deep(.el-pagination.is-background .el-pager li:not(.is-disabled).is-active) {

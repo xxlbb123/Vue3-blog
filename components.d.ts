@@ -11,6 +11,7 @@ declare module 'vue' {
     ArticleHeader: typeof import('./src/components/Article/ArticleHeader.vue')['default']
     ArticleList: typeof import('./src/components/Article/ArticleList.vue')['default']
     Broadcast: typeof import('./src/components/Broadcast.vue')['default']
+    Comment: typeof import('./src/components/comment/index.vue')['default']
     ElAffix: typeof import('element-plus/es')['ElAffix']
     ElAvatar: typeof import('element-plus/es')['ElAvatar']
     ElButton: typeof import('element-plus/es')['ElButton']

@@ -1,9 +1,9 @@
 <template>
   <div class="message-info">
-    <el-image lazy src="/src/assets/images/messageInfo2.png" class="image">
-      <template #placeholder>
-        <div class="errorImage">
-          <i class="fas fa-image text-6xl"></i>
+    <el-image :src="jpg" class="image">
+      <template #error>
+        <div class="image-slot">
+          <i class="fas fa-image"></i>
         </div>
       </template>
     </el-image>
@@ -57,6 +57,7 @@
 import useArticle from '@/hook/useArticle'
 import useTags from '@/hook/useTags'
 import useCategory from '@/hook/useCategory'
+import jpg from '@/assets/images/messageInfo.jpg'
 const { articleList, getArticleList } = useArticle()
 const { getAllTags, articleTags } = useTags()
 const { getAllCategory, categoryList } = useCategory()
@@ -77,7 +78,20 @@ const category_count = categoryList.value.length
   }
   @apply w-full h-[30rem]  rounded overflow-hidden cursor-pointer;
   .image {
-    @apply w-full object-cover;
+    @apply w-full h-2/6 object-cover;
+    .image-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      background: var(--el-fill-color-light);
+      color: var(--el-text-color-secondary);
+      font-size: 30px;
+      .el-icon {
+        font-size: 30px;
+      }
+    }
   }
 }
 .message-box {

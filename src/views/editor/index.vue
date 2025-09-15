@@ -119,7 +119,6 @@ onMounted(async () => {
       // console.log(tagsList, 'tagList')
       mdState.value.article_content = article_content
       mdState.value.article_title = article_title
-      // articleForm.value.article_cover = articleInfo.value?.article_cover as string
       articleForm.value.avatarList = [{ url: article_cover }]
       articleForm.value.article_description = article_description
       articleForm.value.category_name = category_name
@@ -237,12 +236,11 @@ const handleConfirm = (formEl: FormInstance | undefined) => {
         // 如果此时不是文章更新
         await createArticle({ ...article, ...mdState.value })
       } else {
-        const updateData = { article, ...mdState.value }
+        const updateData = { ...article, ...mdState.value }
         console.log(updateData, 'updateData')
-        await updateArtilce(articleId, updateData)
+        await updateArtilce(+articleId, updateData)
       }
       // if (img.code == 200) {
-
       // }
       console.log(articleForm.value, 'articleForm')
     } else {

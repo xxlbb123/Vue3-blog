@@ -3,6 +3,7 @@ import { RouteRecordRaw } from 'vue-router'
 export default {
   path: '/',
   name: 'page',
+  redirect: '/home',
   component: () => import('@/layout/page.vue'),
   children: [
     {

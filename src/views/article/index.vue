@@ -10,6 +10,9 @@
           :editor-id="mdState.id"
           :preview-theme="previewTheme"
           :code-theme="codeTheme" />
+        <div class="article-comment">
+          <Comment />
+        </div>
       </div>
       <div>
         <el-affix :offset="40" target=".page-box">
@@ -43,10 +46,10 @@ console.log(articleInfo.value, 'articleInfo')
 
 const { userInfo } = userStore()
 await getOneArticle(+articleId)
-onMounted(async () => {
-  // 监听滚动事件
-  scrollElement.addEventListener('scroll', handleScroll)
-})
+// onMounted(async () => {
+//   // 监听滚动事件
+//   scrollElement.addEventListener('scroll', handleScroll)
+// })
 // 目录栏目是否固定
 const IsMdCatalogFix = ref(false)
 const scrollElement = document.querySelector('.page-box') as HTMLElement
@@ -60,17 +63,17 @@ const handleEditor = () => {
   router.push({ name: 'editor.drafts', params: { id: articleId } })
 }
 // 滚动函数
-const handleScroll = (e) => {
-  if (scrollElement.scrollTop > 400) {
-    IsMdCatalogFix.value = true
-  } else {
-    IsMdCatalogFix.value = false
-  }
-}
+// const handleScroll = (e) => {
+//   if (scrollElement.scrollTop > 400) {
+//     IsMdCatalogFix.value = true
+//   } else {
+//     IsMdCatalogFix.value = false
+//   }
+// }
 
-onBeforeUnmount(() => {
-  scrollElement.removeEventListener('scroll', handleScroll)
-})
+// onBeforeUnmount(() => {
+//   scrollElement.removeEventListener('scroll', handleScroll)
+// })
 
 // 定义文章信息
 </script>
@@ -78,7 +81,7 @@ onBeforeUnmount(() => {
 .article-box {
   @apply w-full h-full;
   .article-container {
-    @apply flex max-w-7xl  mx-auto mt-12 rounded-md pb-6;
+    @apply flex max-w-7xl  mx-auto mt-12 rounded-md pb-6 px-6;
     .article-content {
       @apply w-[74%] h-full relative;
       .editor {
@@ -88,13 +91,18 @@ onBeforeUnmount(() => {
         @apply rounded-md w-full;
         background-color: rgba(255, 255, 255, 0.85);
       }
+      .article-comment {
+        @apply w-full mt-8 bg-white h-96 rounded-md py-4 px-6;
+      }
     }
     .article-catalog {
-      @apply w-[300px]  px-3 rounded-md mx-4;
+      @apply w-[300px] flex  px-3 rounded-md mx-4;
       transition: top 0.3s ease;
       background-color: rgba(255, 255, 255, 0.85);
+      min-height: 60px;
       max-height: calc(100vh - 23rem);
       overflow-y: auto;
+      flex-shrink: 0;
       .title {
         @apply text-2xl text-slate-800 w-full text-left py-4;
       }

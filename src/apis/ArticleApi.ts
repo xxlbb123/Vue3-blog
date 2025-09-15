@@ -1,4 +1,5 @@
 import { http } from '@/plugin/Axios'
+import { log } from 'console'
 
 export interface ArticleList {
   id: number
@@ -14,7 +15,7 @@ export interface ArticleList {
   thumbs_up: number
   tagsList?: Array<{
     id: number
-    tag_name: string
+    tags_name: string
   }>
 }
 
@@ -26,6 +27,8 @@ export interface Pagination {
 }
 // 获取文章列表
 export const getArticle = (pageNumber: number, categoryName?: string, tagName?: string) => {
+  console.log(pageNumber, 'pageNumber')
+
   return http.request<ArticleList[], Pagination>({
     url: 'article',
     method: 'get',

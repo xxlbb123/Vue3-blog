@@ -15,10 +15,7 @@
             <p>大家好,欢迎来到我的博客,目前博客还在开发阶段,如果那里有bug请留言,我看到后会进行修改</p>
           </div>
         </div>
-        <div>
-          <el-button @click="aaa">aaa</el-button>
-          <el-button @click="bbb">bbb</el-button>
-        </div>
+        s
       </div>
     </div>
   </div>
@@ -42,7 +39,7 @@ const bbb = async () => {
   .home-box {
     margin: 0 auto;
     min-height: calc(100vh - 110px);
-    @apply max-w-7xl px-4 py-20 flex;
+    @apply max-w-6xl px-4 py-20 flex;
     .home-left {
       @apply w-[72%];
     }
